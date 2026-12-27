@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android Template</string>
+    <string name="about">About</string>
+    <string name="back">Back</string>
+    <string name="todos">Todos</string>
+    <plurals name="remaining">
+        <item quantity="one">%1$d task left</item>
+        <item quantity="other">%1$d tasks left</item>
+    </plurals>
+    <string name="new_todo">What needs to be done?</string>
+    <string name="add_todo">Add task</string>
+    <string name="remove_todo">Delete %1$s</string>
+    <string name="active">To do</string>
+    <string name="completed">Completed</string>
+    <string name="empty">Add a task to get started.</string>
+    <string name="about_intro">A starter for native Android apps. The sample tasks stay in memory and reset when the app process ends.</string>
+    <string name="stack">Built with</string>
+    <string name="ui">Interface</string>
+    <string name="navigation">Navigation</string>
+    <string name="state">State</string>
+    <string name="icons">Icons</string>
+    <string name="build">Build</string>
+</resources>
