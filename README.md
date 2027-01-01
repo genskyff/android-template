@@ -32,6 +32,7 @@ The [mise tasks](mise.toml) use the Gradle Wrapper. On Linux and macOS, set `JAV
 | `mise run fmt` | Format Kotlin and Gradle scripts |
 | `mise run check` | Run local checks and build the debug APK |
 | `mise run deps-lock` | Refresh dependency locks and checksums after dependency changes |
+| `mise run deps-clean` | Remove unused versions from the checksum file after a strict build in a temporary copy (requires Git) |
 
 ## GitHub Releases (optional)
 
