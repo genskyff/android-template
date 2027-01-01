@@ -4,8 +4,33 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val appId = providers.gradleProperty("app.id").get()
+val releaseVersion = providers.gradleProperty("app.version").get()
+
+require(
+    releaseVersion.matches(Regex("""(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){2}""")) &&
+        releaseVersion != "0.0.0",
+) {
+    "app.version must be a nonzero major.minor.patch version with each part in 0..999"
+}
+
+val revision =
+    if (rootProject.file(".git").exists()) {
+        val head = providers.exec {
+            commandLine("git", "rev-parse", "--verify", "--quiet", "HEAD")
+            isIgnoreExitValue = true
+        }
+        val result = head.result.get()
+        if (result.exitValue == 1) ""
+        else {
+            result.assertNormalExitValue()
+            "+${head.standardOutput.asText.get().take(7)}"
+        }
+    } else ""
+
 android {
-    namespace = "com.example.template"
+    namespace = appId
+    buildFeatures.buildConfig = true
     compileSdk {
         version =
             release(37) {
@@ -14,21 +39,25 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.template"
+        applicationId = appId
         minSdk = 35
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = releaseVersion.split('.').fold(0) { code, part -> code * 1000 + part.toInt() }
+        versionName = releaseVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            buildConfigField("String", "DISPLAY_VERSION", "\"$releaseVersion-dev$revision\"")
+        }
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            buildConfigField("String", "DISPLAY_VERSION", "\"$releaseVersion$revision\"")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {
