@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.R as Lucide
 import com.example.template.R
+import com.example.template.ui.Screen
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {

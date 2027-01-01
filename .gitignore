@@ -3,11 +3,13 @@ local.properties
 
 .gradle/
 .kotlin/
-/build/
+build/
 /captures/
 .externalNativeBuild/
 .cxx/
 
 *.jks
 *.keystore
+*.p12
+*.pfx
 keystore.properties

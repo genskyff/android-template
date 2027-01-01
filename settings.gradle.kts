@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -22,4 +23,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidTemplate"
 
-include(":app")
+include(":app", ":ui")
+
+project(":ui").projectDir = file("modules/ui")

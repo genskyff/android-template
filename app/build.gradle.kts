@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
+    id("template.android")
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -31,16 +31,9 @@ val revision =
 android {
     namespace = appId
     buildFeatures.buildConfig = true
-    compileSdk {
-        version =
-            release(37) {
-                minorApiLevel = 1
-            }
-    }
 
     defaultConfig {
         applicationId = appId
-        minSdk = 35
         targetSdk = 37
         versionCode = releaseVersion.split('.').fold(0) { code, part -> code * 1000 + part.toInt() }
         versionName = releaseVersion
@@ -60,22 +53,13 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_25
-        targetCompatibility = JavaVersion.VERSION_25
-    }
-    buildFeatures {
-        compose = true
-    }
 }
 
 dependencies {
+    implementation(project(":ui"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.bundles.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
