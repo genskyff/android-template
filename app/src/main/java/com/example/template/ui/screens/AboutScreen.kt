@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.R as Lucide
+import com.example.template.BuildConfig
 import com.example.template.R
 import com.example.template.ui.Screen
 
@@ -46,6 +47,11 @@ internal fun AboutScreen(onBack: () -> Unit) {
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
+                    BuildConfig.DISPLAY_VERSION,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
                     stringResource(R.string.about_intro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -61,7 +67,11 @@ internal fun AboutScreen(onBack: () -> Unit) {
                     Modifier.fillMaxWidth().padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
-                    StackRow(Lucide.drawable.lucide_ic_layers, "Compose + Material 3", R.string.ui)
+                    StackRow(
+                        Lucide.drawable.lucide_ic_layers,
+                        "Compose + Material\u00a03",
+                        R.string.ui,
+                    )
                     StackRow(Lucide.drawable.lucide_ic_route, "Navigation 3", R.string.navigation)
                     StackRow(
                         Lucide.drawable.lucide_ic_activity,

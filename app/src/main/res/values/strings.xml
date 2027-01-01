@@ -14,7 +14,7 @@
     <string name="active">To do</string>
     <string name="completed">Completed</string>
     <string name="empty">Add a task to get started.</string>
-    <string name="about_intro">A starter for native Android apps. The sample tasks stay in memory and reset when the app process ends.</string>
+    <string name="about_intro">Tasks stay in memory and reset when the app process ends.</string>
     <string name="stack">Built with</string>
     <string name="ui">Interface</string>
     <string name="navigation">Navigation</string>
