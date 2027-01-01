@@ -1,5 +1,6 @@
 package com.example.template
 
+import androidx.activity.compose.ReportDrawn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -19,6 +20,7 @@ import kotlinx.serialization.Serializable
 
 @Composable
 internal fun App() {
+    ReportDrawn()
     val backStack = rememberNavBackStack(Todos)
     val model: TodosViewModel = viewModel()
     val onBack: () -> Unit = { if (backStack.size > 1) backStack.removeLast() }
